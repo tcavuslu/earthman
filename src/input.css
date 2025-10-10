@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Earth sprite sheet animation */
+.earth-sprite {
+    background-image: url('../assets/Earth-spritesheet.webp');
+    background-size: auto 24px;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    image-rendering: pixelated;
+    will-change: transform;
+    transform: translateZ(0);
+
+}
+
+.ghost {
+  will-change: transform, opacity;
+  transform: translate3d(0,0,0);
+  contain: layout paint size; /* isolates their paint scope */
+  pointer-events: none; /* optional: reduces hit-testing work */
+  transform: translateZ(0);
+}
+#game-map {
+  contain: layout paint; /* isolate grid */
+}
+
+
+/* Player invulnerability blink animation */
+@keyframes playerBlink {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 1;
+    }
+}

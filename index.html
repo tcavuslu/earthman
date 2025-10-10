@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+    <link href="./src/output.css" rel="stylesheet">
+    <title>EarthMan Game</title>
+</head>
+<body class="m-0 p-0 font-sans bg-gray-900 min-h-screen" style="cursor: url('/assets/cursor.webp') 10 7, auto;">
+    <!-- Game Container -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <!-- Top HUD - Above the map -->
+        <div id="game-hud" class="mb-2 flex justify-between items-center p-4" style="width: 720px;">
+            <!-- Left Side: Pause Icon and FPS -->
+            <div class="flex items-center space-x-6">
+                <!-- Pause Icon -->
+                <div class="flex items-center space-x-2">
+                    <button id="pause-button" style="cursor: url('/assets/pointer.webp') 13 5, pointer;">
+                        <img class="w-5 h-5" src="./assets/pause.webp" alt="pause">
+                    </button>
+                    <span class="text-yellow-300 text-sm font-mono font-bold tracking-wide">PAUSE</span>
+                </div>
+                
+                <!-- FPS Display -->
+                <div class="flex items-center space-x-2">
+                    <img class="w-5 h-5" src="./assets/fps.webp" alt="fps">
+                    <span id="fps-display" class="text-blue-100 text-sm font-mono font-bold tracking-wide">60</span>
+                </div>
+            </div>
+            
+             <!-- Center: Timer -->
+             <div class="flex items-center space-x-2">
+                <img class="w-5 h-5" src="./assets/time.webp" alt="timer">
+                <span id="timer-display" class="text-orange-300 text-sm font-mono font-bold tracking-wide">00:00</span>
+            </div>
+
+            <!-- Right Side: Score and Lives -->
+            <div class="flex items-center space-x-6">
+                <!-- Score -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-6 h-6 rounded-none flex items-center justify-center">
+                        <img class="w-4 h-4" src="./assets/tree.webp"> </img>
+                    </div>
+                    <span id="score-display" class="text-green-300 text-sm font-mono font-bold tracking-wide">0</span>
+                </div>
+                
+                <!-- Lives -->
+                <div class="flex items-center space-x-2">
+                    <div id="lives-display" class="flex space-x-1 w-20 justify-center">
+                        <img class="w-5 h-5" src="./assets/heart.webp" alt="life">
+                        <img class="w-5 h-5" src="./assets/heart.webp" alt="life">
+                        <img class="w-5 h-5" src="./assets/heart.webp" alt="life">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game Map Area -->
+        <div id="game-map"></div>
+        
+        <!-- Bottom HUD - Below the map -->
+        <div id="bottom-hud" class="mt-2 flex items-center p-4" style="width: 720px;">
+            <!-- This space is reserved but empty to maintain layout -->
+        </div>
+        
+        <!-- Frightened Mode Timer Bar - Absolutely positioned -->
+        <div id="frightened-timer-container" class="absolute hidden top-1/2 left-1/2 -translate-x-1/2 w-[720px]" style="top: calc(50% + 240px + 40px);">
+            <div class="flex items-center space-x-3">
+                <span class="text-blue-200 text-sm font-mono font-bold tracking-wide">POWER UP</span>
+                <div class="flex-1 bg-gray-700 border-2 border-gray-500 rounded-none h-4 relative overflow-hidden">
+                    <div id="frightened-timer-bar" class="h-full w-full transition-all duration-100 ease-linear" style="background: linear-gradient(90deg, #fbbf24 0%, #fb923c 50%, #f97316 100%); transform-origin: left;"></div>
+                </div>
+                <span id="frightened-timer-text" class="text-blue-200 text-sm font-mono font-bold tracking-wide">5.0s</span>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>
